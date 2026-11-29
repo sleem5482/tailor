@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * TailorEG: dyed denim, a yellow measuring tape, tailor's chalk and thread.
+ */
+:root {
+  color-scheme: light;
+  --bg: #edf0f9;
+  --surface: #ffffff;
+  --surface-2: #f5f7fd;
+  --line: #d7dcee;
+  --ink: #131a3d;
+  --muted: #545d86;
+  --primary: #28388f;
+  --primary-hover: #1d2b78;
+  --primary-ink: #ffffff;
+  --tape: #ffc62b;
+  --tape-deep: #eaa900;
+  --tape-ink: #201800;
+  --thread: #bc2455;
+  --thread-soft: #fde7ee;
+  --ok: #0a6f5c;
+  --ok-soft: #dcf3ec;
+  --info-soft: #e4e8fc;
+  --warn: #7a5200;
+  --warn-soft: #fff0c4;
+  --denim: #17224f;
+  --denim-2: #202d66;
+  --shadow: 0 1px 2px rgb(19 26 61 / 0.06), 0 12px 32px -18px rgb(19 26 61 / 0.35);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b102a;
+  --surface: #141b40;
+  --surface-2: #1a2250;
+  --line: #2b356a;
+  --ink: #eef1fd;
+  --muted: #a7b0da;
+  --primary: #adbaff;
+  --primary-hover: #c6ceff;
+  --primary-ink: #0d1331;
+  --thread: #ff86a6;
+  --thread-soft: #411a38;
+  --ok: #5ad8bc;
+  --ok-soft: #0f3d45;
+  --info-soft: #253074;
+  --warn: #ffd466;
+  --warn-soft: #3d3128;
+  --denim: #121a42;
+  --denim-2: #1b2558;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -20px rgb(0 0 0 / 0.8);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-tape: var(--tape);
+  --color-tape-deep: var(--tape-deep);
+  --color-tape-ink: var(--tape-ink);
+  --color-thread: var(--thread);
+  --color-thread-soft: var(--thread-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info-soft: var(--info-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-denim: var(--denim);
+  --color-denim-2: var(--denim-2);
+  --shadow-lift: var(--shadow);
+  --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3 {
+    line-height: 1.45;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--tape-deep);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--tape);
+    color: var(--tape-ink);
+  }
+  button,
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* Names and notes typed in the other script keep their own reading order
+     (dir="auto") but still line up with the rest of the page. */
+  :where(html[dir="rtl"]) :where(p, h1, h2, h3, span, div)[dir="auto"] {
+    text-align: right;
+  }
+  :where(html[dir="ltr"]) :where(p, h1, h2, h3, span, div)[dir="auto"] {
+    text-align: left;
+  }
+}
+
+/* Woven denim: two crossing twill diagonals over the dye colour. */
+@utility twill {
+  background-color: var(--denim);
+  background-image:
+    repeating-linear-gradient(118deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(28deg, rgb(3 6 24 / 0.16) 0 1px, transparent 1px 3px);
+}
+
+/* A running stitch. Colour follows `color`. */
+@utility stitch {
+  height: 2px;
+  border-radius: 2px;
+  background-image: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 15px);
+}
+
+@utility stitch-box {
+  outline: 1.5px dashed color-mix(in srgb, currentColor 40%, transparent);
+  outline-offset: -7px;
+}
+
+/* Measuring tape graduations: a tick every 8px, a long one every 40px. */
+@utility tape-ticks {
+  background-color: var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(32 24 0 / 0.75) 0 1.5px, transparent 1.5px 40px),
+    repeating-linear-gradient(90deg, rgb(32 24 0 / 0.45) 0 1px, transparent 1px 8px);
+  background-size:
+    100% min(45%, 11px),
+    100% min(25%, 6px);
+  background-repeat: no-repeat;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.25);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[dir="rtl"] .unroll {
+  animation-name: unroll-rtl;
+}
+
+@keyframes unroll-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.unroll {
+  animation: unroll 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+dialog {
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgb(8 12 34 / 0.65);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  animation: rise 0.2s ease-out;
+}
+
+input[type="range"] {
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 4px solid var(--tape-deep);
+  background: #fff;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 4px solid var(--tape-deep);
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
